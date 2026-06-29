@@ -7,8 +7,8 @@ PORT = 5005
 
 def send_data_to_local_server():
     # Load embedded CSVs
-    sentences_df = pd.read_csv("shared_data/sentences_embedded.csv")
-    skills_df = pd.read_csv("shared_data/skills_embedded.csv")
+    sentences_df = pd.read_csv("../shared_data/sentences_embedded.csv")
+    skills_df = pd.read_csv("../shared_data/skills_embedded.csv")
 
     payload = {
         "sentences": sentences_df.to_json(),
@@ -43,8 +43,8 @@ def send_data_to_local_server():
         scores_df = pd.read_json(result["scores"], orient="split")
         sentence_ids_df = pd.read_json(result["sentence_ids"], orient="split")
 
-        scores_df.to_csv("shared_data/final_scores.csv", index=False)
-        sentence_ids_df.to_csv("shared_data/final_sentence_ids.csv", index=False)
+        scores_df.to_csv("../shared_data/final_scores.csv", index=False)
+        sentence_ids_df.to_csv("../shared_data/final_sentence_ids.csv", index=False)
         print("Client: Results saved to CSVs")
 
 if __name__ == "__main__":

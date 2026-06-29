@@ -1,4 +1,5 @@
 import socket
+import io
 import json
 import pandas as pd
 import numpy as np
@@ -8,7 +9,7 @@ PORT = 5005
 HOST = "127.0.0.1"
 
 def compute_similarity(input_syllabi_df, input_skills_df):
-    skills_np = input_skills_df.iloc[:, 1:].to_numpy()
+    skills_np = np.ascontiguousarray(input_skills_df.iloc[:, 1:].to_numpy())
     input_syllabi_f_df = input_syllabi_df.drop(['syllabus_text'], axis=1)
 
     unique_ids = list(input_syllabi_f_df['syllabus_id'].unique())
@@ -20,7 +21,7 @@ def compute_similarity(input_syllabi_df, input_skills_df):
 
     for idx, uid in enumerate(unique_ids):
         subset = input_syllabi_f_df[input_syllabi_f_df['syllabus_id'] == uid].reset_index(drop=True)
-        vectors = subset.iloc[:, 2:].to_numpy()
+        vectors = np.ascontiguousarray(subset.iloc[:, 2:].to_numpy())
         sims = cosine_similarity(vectors, skills_np)
         final_max_similarities[idx] = np.max(sims, axis=0)
         argmax_indices = np.argmax(sims, axis=0)
@@ -75,9 +76,9 @@ def start_local_server():
 
 
             payload = json.loads(data.decode())
-            sent_df = pd.read_json(payload["sentences"])
+            sent_df = pd.read_json(io.StringIO(payload["sentences"]))
             print("read data")
-            skills_df = pd.read_json(payload["skills"])
+            skills_df = pd.read_json(io.StringIO(payload["skills"]))
             print("calling similarity function")
             result = compute_similarity(sent_df, skills_df)
 

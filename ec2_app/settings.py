@@ -1,6 +1,6 @@
 # Paths
 inputs_path = './inputs'
-file_names_list = ['Test_Data.csv']
+file_names_list = ['Test_Data_Finance.csv']
 comp_meth = None
 onet_path = './ONET_Data'
 outputs_path = './outputs'
